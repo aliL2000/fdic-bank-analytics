@@ -18,11 +18,13 @@ Requires DATABASE_URL in .env (see .env.example).
 import os
 import sys
 import time
-import requests
+
 import psycopg2
-from psycopg2.extras import execute_batch
-from datetime import datetime
+import requests
 from dotenv import load_dotenv
+from psycopg2.extras import execute_batch
+
+from transforms import to_date, to_int, to_num
 
 load_dotenv()
 
@@ -36,32 +38,8 @@ PAGE_SIZE = 1000
 
 
 # ── Helpers ──────────────────────────────────────────────────────────────────
-
-def to_int(val):
-    try:
-        return int(round(float(val))) if val not in (None, "") else None
-    except (ValueError, TypeError):
-        return None
-
-
-def to_num(val):
-    try:
-        return float(val) if val not in (None, "") else None
-    except (ValueError, TypeError):
-        return None
-
-
-def to_date(val, fmt="%Y-%m-%d"):
-    if not val:
-        return None
-    s = str(val)
-    for f in (fmt, "%m/%d/%Y", "%Y%m%d"):
-        try:
-            return datetime.strptime(s, f).date()
-        except ValueError:
-            continue
-    return None
-
+# Pure coercion helpers (to_int / to_num / to_date) live in src/transforms.py
+# so they can be unit tested without a database or network connection.
 
 def fetch(url: str, fields: str, filters: str, offset: int) -> list[dict]:
     params = {

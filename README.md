@@ -1,5 +1,9 @@
 # FDIC Bank Analytics
 
+![CI](https://github.com/aliL2000/fdic-bank-analytics/actions/workflows/ci.yml/badge.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)
+
 End-to-end data pipeline analyzing the U.S. banking sector using the **FDIC BankFind Suite**. Pulls institution financials and historical bank-failure records from the FDIC's public API, loads them into Postgres, and surfaces industry footprint, profitability, and failure-trend KPIs through SQL views and a Python metrics layer.
 
 ## What It Does
@@ -94,10 +98,8 @@ ORDER BY failure_year DESC;
 | python-dotenv | Secret management |
 | PostgreSQL | Analytical storage |
 
-## Security
+## Project Structure
 
-Real credentials live in `.env` (gitignored). Never commit your `DATABASE_URL`. Use `.env.example` as a template.
-
-## Author
-
-Ali Ladha · [github.com/aliL2000](https://github.com/aliL2000) · [linkedin.com/in/ali-hassan-ladha](https://linkedin.com/in/ali-hassan-ladha/)
+```
+fdic-bank-analytics/
+├── .gi

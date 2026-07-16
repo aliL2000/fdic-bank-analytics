@@ -11,9 +11,10 @@ Requires DATABASE_URL in .env (see .env.example).
 
 import os
 import sys
+
 import psycopg2
-from psycopg2.extras import RealDictCursor
 from dotenv import load_dotenv
+from psycopg2.extras import RealDictCursor
 
 load_dotenv()
 

@@ -1,0 +1,20 @@
+[project]
+name = "fdic-bank-analytics"
+version = "0.1.0"
+description = "Analytics pipeline over the FDIC BankFind Suite: institution financials, industry footprint, and historical bank failures."
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Ali Ladha" }]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
